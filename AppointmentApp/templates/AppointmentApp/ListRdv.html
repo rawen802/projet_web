@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des rendez-vous</title>
+</head>
+<body>
+
+    <h1>Liste des rendez-vous</h1>
+
+    <h2>Statut : {{ status }}</h2>
+
+    {% for rdv in appointments %}
+        <p>Date : {{ rdv.appointment_date }}</p>
+        <p>Patient : {{ rdv.patient }}</p>
+        <p>Médecin : {{ rdv.doctor }}</p>
+        <hr>
+    {% empty %}
+        <p>Aucun rendez-vous trouvé.</p>
+    {% endfor %}
+
+</body>
+</html>

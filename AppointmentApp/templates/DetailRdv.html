@@ -1,0 +1,16 @@
+{% for rdv in appointments %}
+    <tr>
+        <td>{{ rdv.appointment_date }}</td>
+        <td>{{ rdv.get_status_display }}</td>
+
+        <td>
+            <a href="{% url 'appointment:detail_rdv' patient_id=rdv.patient.id rdv_id=rdv.id %}">
+                Détails
+            </a>
+        </td>
+    </tr>
+{% empty %}
+    <tr>
+        <td colspan="3">Aucun rendez-vous.</td>
+    </tr>
+{% endfor %}
